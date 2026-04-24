@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Plan Semanal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fdf6ee">
+<link rel="apple-touch-icon" href="icono.png">
+<style>
+  :root {
+    --bg: #fdf6ee;
+    --card: #fff9f2;
+    --accent: #e8633a;
+    --accent2: #4a9e7f;
+    --accent3: #e8a23a;
+    --text: #2a1f14;
+    --muted: #9a8878;
+    --border: #f0e0cc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    padding: 24px 16px 48px;
+    min-height: 100vh;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-d { background: #f4c18a; }
+  .dot-a { background: #a8d8b0; }
+  .dot-m { background: #f4a68a; }
+  .dot-c { background: #a8c8e8; }
+
+  .day-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+
+  .day-card:hover {
+    box-shadow: 0 4px 20px rgba(232,99,58,0.10);
+  }
+
+  .day-header {
+    background: var(--accent);
+    color: white;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .day-header.verde { background: var(--accent2); }
+  .day-header.amarillo { background: var(--accent3); }
+
+  .day-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .meals {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 600px) {
+    .meals {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .meal {
+    padding: 14px 14px 12px;
+    border-right: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .meal:last-child, .meal:nth-child(4) { border-right: none; }
+  .meal:nth-child(3), .meal:nth-child(4) { border-bottom: none; }
+
+  @media (max-width: 600px) {
+    .meal:nth-child(2) { border-right: none; }
+    .meal:nth-child(3) { border-right: 1.5px solid var(--border); border-bottom: none; }
+    .meal:nth-child(4) { border-bottom: none; }
+  }
+
+  .meal-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .meal-label .dot { flex-shrink: 0; }
+
+  .meal-text {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .tip {
+    background: #fff3e8;
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 24px;
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .tip strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🥗 Mi Plan Semanal</h1>
+  <p>Variado · Económico · Sin aburrirte</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="dot dot-d"></div> Desayuno</div>
+  <div class="legend-item"><div class="dot dot-a"></div> Almuerzo</div>
+  <div class="legend-item"><div class="dot dot-m"></div> Merienda</div>
+  <div class="legend-item"><div class="dot dot-c"></div> Cena</div>
+</div>
+
+<!-- LUNES -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-name">Lunes</span>
+  </div>
+  <div class="meals">
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-d"></div> Desayuno</div>
+      <div class="meal-text">Café con leche + tostadas con huevo revuelto</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-a"></div> Almuerzo</div>
+      <div class="meal-text">Lo que haga mamá 🍽️<br><em>Priorizá proteína</em></div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-m"></div> Merienda</div>
+      <div class="meal-text">🧂 <strong>Salada</strong><br>Huevo duro con sal + tostadas</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-c"></div> Cena</div>
+      <div class="meal-text">Sobras del almuerzo o huevos revueltos</div>
+    </div>
+  </div>
+</div>
+
+<!-- MARTES -->
+<div class="day-card">
+  <div class="day-header verde">
+    <span class="day-name">Martes</span>
+  </div>
+  <div class="meals">
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-d"></div> Desayuno</div>
+      <div class="meal-text">Yogur griego + banana pisada + avena</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-a"></div> Almuerzo</div>
+      <div class="meal-text">Lo que haga mamá 🍽️</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-m"></div> Merienda</div>
+      <div class="meal-text">🍫 <strong>Dulce</strong><br>Yogur con miel o mermelada poca cantidad</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-c"></div> Cena</div>
+      <div class="meal-text">Huevo pochado o frito + tostadas</div>
+    </div>
+  </div>
+</div>
+
+<!-- MIÉRCOLES -->
+<div class="day-card">
+  <div class="day-header amarillo">
+    <span class="day-name">Miércoles</span>
+  </div>
+  <div class="meals">
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-d"></div> Desayuno</div>
+      <div class="meal-text">Leche con cacao amargo + tostadas con queso</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-a"></div> Almuerzo</div>
+      <div class="meal-text">Lo que haga mamá 🍽️</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-m"></div> Merienda</div>
+      <div class="meal-text">🧂 <strong>Salada</strong><br>Tostadas con queso untable</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-c"></div> Cena</div>
+      <div class="meal-text">Sobras del almuerzo o omelette de 2 huevos</div>
+    </div>
+  </div>
+</div>
+
+<!-- JUEVES -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-name">Jueves</span>
+  </div>
+  <div class="meals">
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-d"></div> Desayuno</div>
+      <div class="meal-text">Yogur con avena + café o leche</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-a"></div> Almuerzo</div>
+      <div class="meal-text">Lo que haga mamá 🍽️</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-m"></div> Merienda</div>
+      <div class="meal-text">🍫 <strong>Dulce</strong><br>Licuado de leche con banana</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-c"></div> Cena</div>
+      <div class="meal-text">Sobras o huevos revueltos con tostadas</div>
+    </div>
+  </div>
+</div>
+
+<!-- VIERNES -->
+<div class="day-card">
+  <div class="day-header verde">
+    <span class="day-name">Viernes</span>
+  </div>
+  <div class="meals">
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-d"></div> Desayuno</div>
+      <div class="meal-text">Café con leche + tostadas con mermelada</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-a"></div> Almuerzo</div>
+      <div class="meal-text">Lo que haga mamá 🍽️</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-m"></div> Merienda</div>
+      <div class="meal-text">🧂 <strong>Salada</strong><br>Huevo duro + tostadas con queso</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-c"></div> Cena</div>
+      <div class="meal-text">Omelette con lo que haya en casa</div>
+    </div>
+  </div>
+</div>
+
+<!-- SÁBADO -->
+<div class="day-card">
+  <div class="day-header amarillo">
+    <span class="day-name">Sábado</span>
+  </div>
+  <div class="meals">
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-d"></div> Desayuno</div>
+      <div class="meal-text">Huevos revueltos + tostadas + café</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-a"></div> Almuerzo</div>
+      <div class="meal-text">Lo que haya o salida 🍽️<br><em>Disfrutá sin culpa</em></div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-m"></div> Merienda</div>
+      <div class="meal-text">🍫 <strong>Libre</strong><br>Lo que se te antoje con moderación</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-c"></div> Cena</div>
+      <div class="meal-text">Liviano: yogur, tostadas o huevo</div>
+    </div>
+  </div>
+</div>
+
+<!-- DOMINGO -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-name">Domingo</span>
+  </div>
+  <div class="meals">
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-d"></div> Desayuno</div>
+      <div class="meal-text">Café con leche + medialunas<br><em>¡Merecido!</em> ☕</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-a"></div> Almuerzo</div>
+      <div class="meal-text">Comida familiar 🍽️<br><em>Disfrutá tranquila</em></div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-m"></div> Merienda</div>
+      <div class="meal-text">🧂 <strong>Salada</strong><br>Yogur griego con sal y orégano + tostadas</div>
+    </div>
+    <div class="meal">
+      <div class="meal-label"><div class="dot dot-c"></div> Cena</div>
+      <div class="meal-text">Sobras del almuerzo o huevo + tostadas</div>
+    </div>
+  </div>
+</div>
+
+<div class="tip">
+  💡 <strong>Recordá:</strong> No te saltes la merienda aunque no tengas mucha hambre. Si llegás a la cena con mucha hambre, comés más. Tomá agua durante el día y si salís a comer afuera o hay algo rico, <strong>disfrutalo sin culpa</strong> — la constancia durante la semana es lo que importa, no la perfección de un día.
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+</body>
+</html>
